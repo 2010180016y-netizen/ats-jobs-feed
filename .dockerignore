@@ -1,0 +1,17 @@
+tests
+docs
+examples
+scripts
+data/board_candidates.json
+sample_output.json
+validation_report.json
+.local_storage
+.local_storage_*
+.boards_verify_cache.json
+CHANGELOG.md
+README.md
+*.md
+__pycache__
+.pytest_cache
+.git
+.gitignore

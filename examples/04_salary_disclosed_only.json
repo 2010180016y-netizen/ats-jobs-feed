@@ -1,0 +1,10 @@
+{
+  "mode": "search",
+  "ats": ["ashby"],
+  "maxBoards": 120,
+  "keywords": ["engineer"],
+  "salaryOnly": true,
+  "minSalaryUsd": 120000,
+  "remoteOnly": true,
+  "maxResults": 50
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "watch",
+  "firstRunMode": "baseline",
+  "ats": ["greenhouse", "ashby"],
+  "maxBoards": 60,
+  "keywords": ["data engineer", "analytics engineer"],
+  "postedWithinDays": 30,
+  "maxResults": 100,
+  "snapshotKey": "ats-jobs-watch-data-eng"
+}

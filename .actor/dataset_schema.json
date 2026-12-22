@@ -1,0 +1,838 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "recordId": {
+        "type": "string",
+        "description": "Stable record identifier: ats:boardToken:jobId (used as the watch snapshot key)."
+      },
+      "id": {
+        "type": "string",
+        "description": "Job id as published by the source ATS."
+      },
+      "ats": {
+        "type": "string",
+        "description": "Applicant tracking system the job came from.",
+        "enum": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ]
+      },
+      "boardToken": {
+        "type": "string",
+        "description": "Board token (the company slug in the ATS careers URL)."
+      },
+      "company": {
+        "type": "string",
+        "description": "Company name (Greenhouse board name where published, else the board directory name)."
+      },
+      "title": {
+        "type": "string",
+        "description": "Job title."
+      },
+      "url": {
+        "type": "string",
+        "description": "Public URL of the job posting."
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary location text as published."
+      },
+      "isRemote": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True when the posting is remote (explicit ATS flag or remote wording in the location)."
+      },
+      "workplaceType": {
+        "type": "string",
+        "description": "Normalised workplace type.",
+        "enum": [
+          "remote",
+          "hybrid",
+          "on-site",
+          "unknown"
+        ]
+      },
+      "department": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Department / function (Greenhouse departments, Lever categories.department, Ashby department)."
+      },
+      "team": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Team (Lever categories.team, Ashby team)."
+      },
+      "employmentType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Employment type (Full-time, Part-time, Contract, Internship, ...)."
+      },
+      "postedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First published / created date (ISO 8601 UTC)."
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Last updated date when the ATS publishes one (Greenhouse updated_at)."
+      },
+      "descriptionText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Cleaned plain-text description (HTML stripped). Present when includeDescription=true."
+      },
+      "experienceLevel": {
+        "type": "string",
+        "description": "Experience level classified from the title and explicit year requirements.",
+        "enum": [
+          "intern",
+          "entry",
+          "mid",
+          "senior",
+          "lead",
+          "executive",
+          "unspecified"
+        ]
+      },
+      "minYearsRequired": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Lower bound of an explicit experience requirement in years (e.g. '3-5 years' → 3, '5+ years' → 5)."
+      },
+      "maxYearsRequired": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Upper bound of an explicit experience requirement in years (e.g. '0-1 years' → 1)."
+      },
+      "salaryMin": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Salary range minimum in salaryPeriod units (e.g. 120000 for a year period, 45 for an hour period)."
+      },
+      "salaryMax": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Salary range maximum in salaryPeriod units."
+      },
+      "salaryCurrency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "ISO 4217 currency code of the salary (USD, EUR, GBP, CAD ...)."
+      },
+      "salaryPeriod": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Unit of salaryMin / salaryMax.",
+        "enum": [
+          "year",
+          "month",
+          "week",
+          "day",
+          "hour",
+          null
+        ]
+      },
+      "salaryRaw": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The salary summary as published (e.g. 'USD 150000 - 220000' or '€150K – €250K')."
+      },
+      "salaryUsdMin": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Annualised USD estimate of salaryMin (rough static FX table — filtering aid only)."
+      },
+      "salaryUsdMax": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Annualised USD estimate of salaryMax (rough static FX table — filtering aid only)."
+      },
+      "salarySource": {
+        "type": "string",
+        "description": "Where the salary came from.",
+        "enum": [
+          "ashby_compensation",
+          "ashby_summary_text",
+          "lever_salary_range",
+          "greenhouse_pay_range",
+          "description_text",
+          "none"
+        ]
+      },
+      "changeType": {
+        "type": "string",
+        "description": "SEARCH (search-mode row), NEW, UPDATED, CLOSED — or UNCHANGED (counted, not emitted).",
+        "enum": [
+          "SEARCH",
+          "NEW",
+          "UPDATED",
+          "UNCHANGED",
+          "CLOSED"
+        ]
+      },
+      "changedFields": {
+        "type": "array",
+        "description": "Watch fields that changed since the previous snapshot (UPDATED rows only).",
+        "items": {
+          "type": "string"
+        }
+      },
+      "firstSeen": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First time watch mode saw this job (ISO 8601 UTC)."
+      },
+      "lastSeen": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Last time watch mode saw this job on its board (ISO 8601 UTC)."
+      },
+      "closedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the job disappeared from its board (CLOSED rows; ISO 8601 UTC)."
+      },
+      "isActive": {
+        "type": "boolean",
+        "description": "True while the posting is listed on its board; false on CLOSED rows."
+      },
+      "experienceSignals": {
+        "type": "array",
+        "description": "Short debug strings showing why the experience level was chosen (e.g. 'title:senior', 'years:3-5').",
+        "items": {
+          "type": "string"
+        }
+      },
+      "dataSource": {
+        "type": "string",
+        "description": "Official API the row came from: <ats>_public_api."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "When the row was collected (ISO 8601 UTC)."
+      },
+      "rawMetadata": {
+        "type": "object",
+        "description": "Compact source-specific fields (requisition id, departments, pay ranges, categories, secondary locations, compensation summary ...)."
+      },
+      "boardUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company careers board URL on its ATS, built from ats + boardToken (e.g. https://boards.greenhouse.io/stripe, https://jobs.lever.co/palantir, https://jobs.ashbyhq.com/linear)."
+      },
+      "roleCategory": {
+        "type": "string",
+        "description": "Functional family classified from the title (fallback: department / team) — engineering, data_ml, product, design, sales_gtm, marketing, operations, finance_legal, hr_recruiting, support, other.",
+        "enum": [
+          "engineering",
+          "data_ml",
+          "product",
+          "design",
+          "sales_gtm",
+          "marketing",
+          "operations",
+          "finance_legal",
+          "hr_recruiting",
+          "support",
+          "other"
+        ]
+      },
+      "skills": {
+        "type": "array",
+        "description": "Canonical stack / skill tags found in the title + description with word-boundary regexes (python, typescript, react, go, rust, sql, aws, gcp, kubernetes, llm, pytorch, terraform, snowflake ...). Empty when none found or when no description text was analysed.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "visaSponsorship": {
+        "type": "string",
+        "description": "What the posting says about visa sponsorship: sponsored (offers sponsorship), no_sponsorship (states it does not sponsor), us_citizen_only (citizenship / security clearance required), unknown (not stated or no description text available — Greenhouse boards need includeDescription=true).",
+        "enum": [
+          "sponsored",
+          "no_sponsorship",
+          "us_citizen_only",
+          "unknown"
+        ]
+      },
+      "postedAgeDays": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Age of the posting in whole days at scrapedAt (0 = posted today). Null when the ATS publishes no posting date."
+      },
+      "isFresh": {
+        "type": "boolean",
+        "description": "True when the posting is at most 7 days old (postedAgeDays <= 7)."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Jobs overview",
+      "description": "One row per job: title, company, ATS, location, workplace, experience level, role category, skills, visa sponsorship, salary, posted age and change type.",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "ats",
+          "location",
+          "isRemote",
+          "workplaceType",
+          "experienceLevel",
+          "maxYearsRequired",
+          "roleCategory",
+          "skills",
+          "visaSponsorship",
+          "salaryMin",
+          "salaryMax",
+          "salaryCurrency",
+          "salaryPeriod",
+          "salaryRaw",
+          "postedAt",
+          "isFresh",
+          "changeType",
+          "url",
+          "recordId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "ats": {
+            "label": "ATS",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "isRemote": {
+            "label": "Remote?",
+            "format": "boolean"
+          },
+          "workplaceType": {
+            "label": "Workplace",
+            "format": "text"
+          },
+          "experienceLevel": {
+            "label": "Level",
+            "format": "text"
+          },
+          "maxYearsRequired": {
+            "label": "Max years",
+            "format": "number"
+          },
+          "roleCategory": {
+            "label": "Role",
+            "format": "text"
+          },
+          "skills": {
+            "label": "Skills",
+            "format": "text"
+          },
+          "visaSponsorship": {
+            "label": "Visa",
+            "format": "text"
+          },
+          "salaryMin": {
+            "label": "Salary min",
+            "format": "number"
+          },
+          "salaryMax": {
+            "label": "Salary max",
+            "format": "number"
+          },
+          "salaryCurrency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "salaryPeriod": {
+            "label": "Period",
+            "format": "text"
+          },
+          "salaryRaw": {
+            "label": "Salary (raw)",
+            "format": "text"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "isFresh": {
+            "label": "Fresh (7d)",
+            "format": "boolean"
+          },
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "url": {
+            "label": "Link",
+            "format": "text"
+          },
+          "recordId": {
+            "label": "Record ID",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "watch_changes": {
+      "title": "Watch changes",
+      "description": "Watch-mode deltas only: NEW, UPDATED (changedFields) and CLOSED (closedAt) rows.",
+      "transformation": {
+        "fields": [
+          "changeType",
+          "changedFields",
+          "closedAt",
+          "firstSeen",
+          "lastSeen",
+          "title",
+          "company",
+          "ats",
+          "location",
+          "experienceLevel",
+          "salaryRaw",
+          "url",
+          "recordId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "changedFields": {
+            "label": "Changed fields",
+            "format": "text"
+          },
+          "closedAt": {
+            "label": "Closed at",
+            "format": "date"
+          },
+          "firstSeen": {
+            "label": "First seen",
+            "format": "date"
+          },
+          "lastSeen": {
+            "label": "Last seen",
+            "format": "date"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "ats": {
+            "label": "ATS",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "experienceLevel": {
+            "label": "Level",
+            "format": "text"
+          },
+          "salaryRaw": {
+            "label": "Salary (raw)",
+            "format": "text"
+          },
+          "url": {
+            "label": "Link",
+            "format": "text"
+          },
+          "recordId": {
+            "label": "Record ID",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "entry_level": {
+      "title": "Entry-level & new grad jobs",
+      "description": "Jobs classified entry/intern or stating 0–2 years of experience — the filter the #1 competitor lacks.",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "ats",
+          "location",
+          "experienceLevel",
+          "minYearsRequired",
+          "maxYearsRequired",
+          "salaryRaw",
+          "postedAt",
+          "url",
+          "recordId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "ats": {
+            "label": "ATS",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "experienceLevel": {
+            "label": "Level",
+            "format": "text"
+          },
+          "minYearsRequired": {
+            "label": "Min years",
+            "format": "number"
+          },
+          "maxYearsRequired": {
+            "label": "Max years",
+            "format": "number"
+          },
+          "salaryRaw": {
+            "label": "Salary (raw)",
+            "format": "text"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "url": {
+            "label": "Link",
+            "format": "text"
+          },
+          "recordId": {
+            "label": "Record ID",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "salary": {
+      "title": "Salary-disclosed jobs",
+      "description": "Jobs with a structured or detected salary range, with currency, period and annualised USD estimate.",
+      "transformation": {
+        "fields": [
+          "company",
+          "title",
+          "ats",
+          "location",
+          "salaryMin",
+          "salaryMax",
+          "salaryCurrency",
+          "salaryPeriod",
+          "salaryUsdMin",
+          "salaryUsdMax",
+          "salaryRaw",
+          "salarySource",
+          "url",
+          "recordId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "ats": {
+            "label": "ATS",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "salaryMin": {
+            "label": "Min",
+            "format": "number"
+          },
+          "salaryMax": {
+            "label": "Max",
+            "format": "number"
+          },
+          "salaryCurrency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "salaryPeriod": {
+            "label": "Period",
+            "format": "text"
+          },
+          "salaryUsdMin": {
+            "label": "USD min (annual)",
+            "format": "number"
+          },
+          "salaryUsdMax": {
+            "label": "USD max (annual)",
+            "format": "number"
+          },
+          "salaryRaw": {
+            "label": "Salary (raw)",
+            "format": "text"
+          },
+          "salarySource": {
+            "label": "Source",
+            "format": "text"
+          },
+          "url": {
+            "label": "Link",
+            "format": "text"
+          },
+          "recordId": {
+            "label": "Record ID",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "hiring_signals": {
+      "title": "Hiring signals — fresh jobs (last 7 days)",
+      "description": "Jobs posted in the last 7 days (isFresh): company, role, category, skills, location and board URL — the feed for B2B outreach, recruiting and market signal tracking.",
+      "transformation": {
+        "fields": [
+          "company",
+          "title",
+          "roleCategory",
+          "experienceLevel",
+          "skills",
+          "location",
+          "isRemote",
+          "workplaceType",
+          "salaryRaw",
+          "postedAt",
+          "postedAgeDays",
+          "isFresh",
+          "boardUrl",
+          "url",
+          "recordId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "roleCategory": {
+            "label": "Role",
+            "format": "text"
+          },
+          "experienceLevel": {
+            "label": "Level",
+            "format": "text"
+          },
+          "skills": {
+            "label": "Skills",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "isRemote": {
+            "label": "Remote?",
+            "format": "boolean"
+          },
+          "workplaceType": {
+            "label": "Workplace",
+            "format": "text"
+          },
+          "salaryRaw": {
+            "label": "Salary (raw)",
+            "format": "text"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "postedAgeDays": {
+            "label": "Age (days)",
+            "format": "number"
+          },
+          "isFresh": {
+            "label": "Fresh (7d)",
+            "format": "boolean"
+          },
+          "boardUrl": {
+            "label": "Board URL",
+            "format": "text"
+          },
+          "url": {
+            "label": "Job link",
+            "format": "text"
+          },
+          "recordId": {
+            "label": "Record ID",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "visa_friendly": {
+      "title": "Visa-sponsorship friendly jobs",
+      "description": "Jobs whose posting says it offers visa sponsorship (visaSponsorship = sponsored) — filter the view or run with visaFriendlyOnly=true.",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "ats",
+          "location",
+          "isRemote",
+          "experienceLevel",
+          "roleCategory",
+          "skills",
+          "visaSponsorship",
+          "salaryRaw",
+          "postedAt",
+          "postedAgeDays",
+          "url",
+          "recordId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "ats": {
+            "label": "ATS",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "isRemote": {
+            "label": "Remote?",
+            "format": "boolean"
+          },
+          "experienceLevel": {
+            "label": "Level",
+            "format": "text"
+          },
+          "roleCategory": {
+            "label": "Role",
+            "format": "text"
+          },
+          "skills": {
+            "label": "Skills",
+            "format": "text"
+          },
+          "visaSponsorship": {
+            "label": "Visa",
+            "format": "text"
+          },
+          "salaryRaw": {
+            "label": "Salary (raw)",
+            "format": "text"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "postedAgeDays": {
+            "label": "Age (days)",
+            "format": "number"
+          },
+          "url": {
+            "label": "Job link",
+            "format": "text"
+          },
+          "recordId": {
+            "label": "Record ID",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

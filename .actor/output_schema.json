@@ -1,0 +1,31 @@
+{
+ "actorOutputSchemaVersion": 1,
+ "title": "ATS Jobs Feed outputs",
+ "properties": {
+  "jobs": {
+   "type": "string",
+   "title": "Jobs overview (dataset)",
+   "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+  },
+  "watchChanges": {
+   "type": "string",
+   "title": "Watch changes (NEW / UPDATED / CLOSED)",
+   "template": "{{links.apiDefaultDatasetUrl}}/items?view=watch_changes"
+  },
+  "entryLevel": {
+   "type": "string",
+   "title": "Entry-level & new grad jobs",
+   "template": "{{links.apiDefaultDatasetUrl}}/items?view=entry_level"
+  },
+  "salary": {
+   "type": "string",
+   "title": "Salary-disclosed jobs",
+   "template": "{{links.apiDefaultDatasetUrl}}/items?view=salary"
+  },
+  "summary": {
+   "type": "string",
+   "title": "Run summary (key-value store)",
+   "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+  }
+ }
+}

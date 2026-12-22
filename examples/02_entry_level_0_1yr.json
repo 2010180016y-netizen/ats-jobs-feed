@@ -1,0 +1,10 @@
+{
+  "mode": "search",
+  "ats": ["greenhouse", "lever", "ashby"],
+  "maxBoards": 25,
+  "experienceLevels": ["entry", "intern"],
+  "maxYearsRequired": 1,
+  "includeDescription": true,
+  "postedWithinDays": 30,
+  "maxResults": 50
+}

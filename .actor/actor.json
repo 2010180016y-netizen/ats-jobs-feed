@@ -1,0 +1,32 @@
+{
+  "actorSpecification": 1,
+  "name": "ats-jobs-feed",
+  "title": "ATS Jobs Feed — Greenhouse, Lever & Ashby (Presets, Visa & Role Filters, New/Closed Watch)",
+  "description": "Solve one job-search or hiring-signal problem with a single preset: entry_level_remote, ai_startup_jobs, hiring_signals_new_7d, salary_disclosed_100k or board_watch_new_closed. Searches 3,100+ live-verified Greenhouse, Lever and Ashby job boards with one run — no company slugs, no API key, no login. Every row carries visaSponsorship (sponsored / no_sponsorship / us_citizen_only), roleCategory, skills tags, boardUrl, postedAgeDays / isFresh, entry-level experience fields and structured salary. Watch mode tracks NEW jobs (firstSeen), UPDATED jobs (changedFields) and CLOSED jobs (closedAt) across runs. Only official, keyless public ATS APIs are used (Greenhouse Job Board API, Lever Postings API with Crawl-delay 1, Ashby Job Posting API); an MCP endpoint is available for AI agents.",
+  "seoTitle": "ATS Jobs Feed — Greenhouse, Lever & Ashby Jobs API with Visa Sponsorship, Role & Skills Filters, Presets and New/Closed Watch",
+  "seoDescription": "Search 3,100+ verified Greenhouse, Lever and Ashby boards with one preset. Visa sponsorship, role category, skills, salary, entry-level (0-1 yrs) and freshness fields; watch mode detects new, updated and closed jobs. No API key.",
+  "version": "1.1",
+  "buildTag": "latest",
+  "categories": [
+    "JOBS",
+    "LEAD_GENERATION",
+    "DEVELOPER_TOOLS",
+    "MCP_SERVER"
+  ],
+  "icon": "./icon.png",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "defaultMemoryMbytes": 1024,
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "title": "ATS Jobs Feed — Greenhouse, Lever & Ashby (Presets, Visa & Role Filters, New/Closed Watch)",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "preset": {
+      "sectionCaption": "0. Quick start — pick a preset and press Run",
+      "sectionDescription": "Leave everything else alone: a preset fills the best filters for one customer problem (entry-level remote, AI startups, hiring signals, $100k+ salary, board watch). Any field you set yourself to a non-default value overrides the preset; choose 'custom' to set everything manually.",
+      "title": "One-click preset",
+      "type": "string",
+      "enum": [
+        "custom",
+        "entry_level_remote",
+        "ai_startup_jobs",
+        "hiring_signals_new_7d",
+        "salary_disclosed_100k",
+        "board_watch_new_closed"
+      ],
+      "enumTitles": [
+        "custom — no preset, configure the fields below yourself",
+        "entry_level_remote — remote entry-level / intern jobs (0-1 yrs, posted ≤30 days)",
+        "ai_startup_jobs — engineering & data/ML roles at AI/ML companies (posted ≤30 days)",
+        "hiring_signals_new_7d — fresh hiring signals: jobs posted in the last 7 days",
+        "salary_disclosed_100k — salary-disclosed jobs paying $100k+/year",
+        "board_watch_new_closed — watch mode: NEW / UPDATED / CLOSED deltas"
+      ],
+      "default": "custom",
+      "editor": "select",
+      "description": "One value solves one customer problem without touching 20 inputs. entry_level_remote: remoteOnly + experienceLevels [entry, intern] + maxYearsRequired 1 + postedWithinDays 30 + balanced board mix. ai_startup_jobs: industries [AI / Machine Learning] + roleCategories [engineering, data_ml] + postedWithinDays 30. hiring_signals_new_7d: postedWithinDays 7 + balanced board mix + maxResults 100. salary_disclosed_100k: salaryOnly + minSalaryUsd 100000 + postedWithinDays 45. board_watch_new_closed: mode watch + firstRunMode baseline + balanced board mix + snapshotKey 'ats-jobs-board-watch'. Values you set yourself (different from the schema default) always win."
+    },
+    "mode": {
+      "sectionCaption": "1. Mode & what to scan (Greenhouse · Lever · Ashby official public APIs)",
+      "sectionDescription": "Only the three official, keyless public JSON job-board APIs are used: Greenhouse Job Board API, Lever Postings API (robots.txt Crawl-delay: 1 respected) and Ashby Job Posting API. No login, no API key, no proxy. LinkedIn, Indeed, Glassdoor and Workday are never touched.",
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "search",
+        "watch"
+      ],
+      "enumTitles": [
+        "search — return matching jobs now (changeType SEARCH)",
+        "watch — emit NEW / UPDATED / CLOSED vs. the previous snapshot"
+      ],
+      "default": "search",
+      "editor": "select",
+      "description": "search returns every matching job. watch compares this run with the snapshot saved under snapshotKey and emits only NEW jobs, UPDATED jobs (with changedFields) and CLOSED jobs (with closedAt)."
+    },
+    "ats": {
+      "title": "ATS sources",
+      "type": "array",
+      "editor": "stringList",
+      "default": [
+        "greenhouse",
+        "lever",
+        "ashby"
+      ],
+      "prefill": [
+        "greenhouse",
+        "lever",
+        "ashby"
+      ],
+      "example": [
+        "greenhouse",
+        "ashby"
+      ],
+      "description": "Which official public ATS APIs to use. Allowed: greenhouse, lever, ashby. Leave all three selected unless you want to narrow the sources."
+    },
+    "boards": {
+      "title": "Boards (optional — empty = built-in verified board DB)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "greenhouse:stripe",
+        "ashby:openai",
+        "lever:spotify"
+      ],
+      "description": "Leave empty to search the built-in database of 3,100+ live-verified boards (data/boards.json: Greenhouse, Lever, Ashby). Or name boards yourself as 'ats:token' — the token is the slug in the careers URL (boards.greenhouse.io/<token>, jobs.lever.co/<token>, jobs.ashbyhq.com/<token>). A bare token already in the built-in DB is also accepted."
+    },
+    "maxBoards": {
+      "title": "Max boards to scan (built-in DB only)",
+      "type": "integer",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 2000,
+      "description": "How many boards from the built-in DB to scan, ordered by boardSort (largest boards first by default). 0 = every board in the DB (3,100+ boards — slow, use with a narrow keyword filter). Ignored when you list boards explicitly. In search mode with earlyStop on (default) the run stops fetching once maxResults matches are collected from at least 12 boards."
+    },
+    "industries": {
+      "title": "Industries (built-in DB only)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "AI / Machine Learning",
+        "SaaS / B2B Software"
+      ],
+      "description": "Keep only boards whose industry tag matches (case-insensitive, exact tag). Built-in tags: AI / Machine Learning, SaaS / B2B Software, Fintech / Payments / Insurance, Healthcare / Life Sciences, E-commerce / Consumer / Marketplace, Data / Cloud Infrastructure / Developer Tools, Security, Crypto / Web3, Gaming / Media / Entertainment, Defense / Space / Robotics, Hardware / Manufacturing / Industrial, Education / Research, Real Estate and Construction, Government, Technology, Technology / Other. Leave empty for all industries."
+    },
+    "minJobCount": {
+      "title": "Minimum open jobs on the board (built-in DB only)",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100000,
+      "description": "Skip boards with fewer open jobs than this (e.g. 100 = only large boards). 0 = no minimum."
+    },
+    "boardSort": {
+      "title": "Board scan order / sampling strategy",
+      "type": "string",
+      "enum": [
+        "largest",
+        "balanced",
+        "random"
+      ],
+      "enumTitles": [
+        "largest — biggest boards first (maximum coverage)",
+        "balanced — ATS mix proportional to polite capacity (Greenhouse 60% · Ashby 25% · Lever 15%)",
+        "random — deterministic seeded shuffle of all matching boards (boardSeed)"
+      ],
+      "default": "largest",
+      "editor": "select",
+      "description": "largest: boards sorted by open-job count, so maxBoards 100 covers the 100 biggest boards. balanced: interleaves Greenhouse, Ashby and Lever boards in proportion to how fast each API can be polled politely — fewer huge single-ATS blocks (Lever is limited to 1 request/second). random: a reproducible hash shuffle seeded by boardSeed, so you are not stuck with the same top boards every run; change boardSeed for a different sample."
+    },
+    "boardSeed": {
+      "title": "Random board seed (boardSort = random)",
+      "type": "integer",
+      "default": 42,
+      "minimum": -2000000000,
+      "maximum": 2000000000,
+      "description": "Seed for boardSort 'random'. The same seed and board DB always produce the same board order; change it to sample a different set of boards."
+    },
+    "maxLeverBoards": {
+      "title": "Max Lever boards per run (built-in DB only)",
+      "type": "integer",
+      "default": 25,
+      "minimum": 0,
+      "maximum": 500,
+      "description": "Lever's robots.txt sets Crawl-delay: 1, so each Lever board costs at least ~1 second. This caps how many Lever boards one run scans (0 = no cap). Default 25 keeps even maxBoards 0 runs bounded."
+    },
+    "keywords": {
+      "sectionCaption": "2. Filters",
+      "sectionDescription": "Every filter is applied after normalisation. Keyword / include / exclude match against title, department, team, location and company — and the description text when includeDescription is on (description text is always available for Ashby and Lever, and for Greenhouse only with includeDescription=true). RUN_SUMMARY.counts.filterRejections shows how many jobs each filter dropped, so you can see why a run returned 0 rows.",
+      "title": "Include keywords (OR)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "software engineer",
+        "data scientist",
+        "devops"
+      ],
+      "description": "A job matches when at least one keyword appears (case-insensitive substring). Multi-word entries are phrases (e.g. 'machine learning'). Matched against title, department, team, location, company and — when includeDescription is on — the description text."
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "php",
+        "security clearance",
+        "commission only"
+      ],
+      "description": "Drop any job whose text contains one of these terms (case-insensitive)."
+    },
+    "locations": {
+      "title": "Locations (substring match)",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "remote",
+        "new york",
+        "berlin",
+        "united kingdom"
+      ],
+      "description": "Keep jobs whose location (plus Ashby secondary locations) contains at least one of these strings (case-insensitive)."
+    },
+    "remoteOnly": {
+      "title": "Remote only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep only jobs marked remote (Ashby isRemote / workplaceType, Lever workplaceType, or the location text says remote)."
+    },
+    "experienceLevels": {
+      "title": "Experience levels",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "entry",
+        "intern"
+      ],
+      "description": "Keep only jobs classified into one of these levels. Allowed: intern, entry, mid, senior, lead, executive, unspecified. Classification comes from the title (Intern / Junior / Senior / Staff / Lead / Manager / Director / VP …) and from explicit year requirements in the posting (0-1 years → entry, 2+ → mid, 5+ → senior, 8+ → lead)."
+    },
+    "maxYearsRequired": {
+      "title": "Max years of experience required",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30,
+      "description": "Entry-level filter from the #1 competitor's top review complaint: keep jobs that require at most this many years (e.g. 1 for '0-1 years'). Jobs with no explicit year requirement are kept only when they are classified entry or intern. Leave empty for no limit."
+    },
+    "roleCategories": {
+      "title": "Role categories",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "example": [
+        "engineering",
+        "data_ml"
+      ],
+      "description": "Keep only jobs whose roleCategory is one of these. Allowed: engineering, data_ml, product, design, sales_gtm, marketing, operations, finance_legal, hr_recruiting, support, other. Classified from the title, falling back to department / team."
+    },
+    "visaFriendlyOnly": {
+      "title": "Visa sponsorship offered only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep only jobs whose posting says it offers visa sponsorship (visaSponsorship = 'sponsored'). Postings that say 'no sponsorship' or require citizenship / clearance (us_citizen_only) and postings that do not mention sponsorship are dropped. Best with includeDescription=true for Greenhouse boards (Ashby/Lever descriptions are always analysed)."
+    },
+    "salaryOnly": {
+      "title": "Salary disclosed only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep only jobs with a published salary (Ashby compensation, Lever salaryRange, Greenhouse pay ranges, or a salary range detected in the description text)."
+    },
+    "minSalaryUsd": {
+      "title": "Minimum salary (annual USD, approx.)",
+      "type": "integer",
+      "minimum": 0,
+      "description": "Keep jobs whose annualised salary top (max, or min when only min exists) is at least this many USD. Built from structured salary fields or the salary text; converted with a rough static FX table — filtering only, not financial advice. Leave empty for no limit."
+    },
+    "postedWithinDays": {
+      "title": "Posted within N days",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Keep jobs whose posting date is within the last N days. Jobs without a posting date are excluded when this filter is set. The output also carries postedAgeDays (whole days) and isFresh (posted within 7 days). Leave empty for no limit."
+    },
+    "firstRunMode": {
+      "sectionCaption": "3. Watch mode (change tracking across runs)",
+      "sectionDescription": "Schedule the Actor (e.g. every hour or daily) with mode=watch. A snapshot is stored in the key-value store under snapshotKey; the next run emits NEW jobs, UPDATED jobs (with changedFields) and CLOSED jobs (with closedAt). Jobs on a board that failed to load are never closed.",
+      "title": "First watch run (no previous snapshot)",
+      "type": "string",
+      "enum": [
+        "emitAll",
+        "baseline"
+      ],
+      "enumTitles": [
+        "emitAll — first run emits every matched job as NEW",
+        "baseline — save the snapshot only, emit 0 rows ($0)"
+      ],
+      "default": "emitAll",
+      "editor": "select",
+      "description": "Watch mode only. emitAll treats every matched job on the first run as NEW. baseline silently stores the snapshot on the first run (0 rows, $0) so later runs emit only real changes — recommended when you start a new scheduled watch."
+    },
+    "snapshotKey": {
+      "title": "Watch snapshot key (key-value store)",
+      "type": "string",
+      "default": "ats-jobs-watch-state",
+      "editor": "textfield",
+      "description": "Key-value store record that keeps the last-seen snapshot (matched jobs + fingerprints). Use a different key for each watchlist / filter combination."
+    },
+    "webhookUrl": {
+      "title": "Slack / webhook notification URL (optional)",
+      "type": "string",
+      "default": "",
+      "editor": "textfield",
+      "description": "Optional https URL. After the rows are emitted one POST is sent: a Slack incoming webhook (hooks.slack.com) gets a Slack text message; any other public https endpoint gets structured JSON (event, runSummary, counts, top changed jobs). Only https public hosts are accepted — http, localhost, *.local / *.internal, private/loopback IPs and embedded credentials are rejected (SSRF guard); redirects are not followed. The URL is a bearer secret and is redacted from logs and RUN_SUMMARY."
+    },
+    "includeDescription": {
+      "sectionCaption": "4. Output & plan limits",
+      "sectionDescription": "maxResults is your cost ceiling — one pay-per-event charge per emitted row ($0.003 for job-record / NEW, $0.001 for UPDATED and CLOSED). On the Apify free plan the run is automatically capped at freeTierMaxResults rows.",
+      "title": "Include description text",
+      "type": "boolean",
+      "default": false,
+      "description": "Include the cleaned plain-text job description in each row (descriptionText) and match keywords against it. Off by default to keep runs fast and light. For Greenhouse this downloads full descriptions from the board (large boards can be tens of MB), so runs are slower; Ashby and Lever listings always contain descriptions, which are still used for experience, salary, skills and visa-sponsorship extraction even when this option is off."
+    },
+    "maxResults": {
+      "title": "Max results to emit (cost ceiling)",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000,
+      "description": "Maximum rows emitted in this run. Each emitted row is one pay-per-event charge: job-record $0.003 (search rows and NEW watch rows), job-changed $0.001 (UPDATED rows), job-closed $0.001 (CLOSED rows). On the Apify free plan the run is still capped at freeTierMaxResults."
+    },
+    "freeTierMaxResults": {
+      "title": "Free-plan max results (rows per run)",
+      "type": "integer",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Hard row cap applied automatically when the run is started by a user on the Apify free plan (APIFY_IS_AT_HOME=1 and APIFY_USER_IS_PAYING != 1). Free-plan runs generate no developer revenue, so they stay a preview. Paid-plan and local runs are not capped. Recorded in RUN_SUMMARY.planLimits."
+    },
+    "earlyStop": {
+      "title": "Early stop when enough matches (search mode)",
+      "type": "boolean",
+      "default": true,
+      "description": "Search mode with the built-in board DB and no description-dependent filter (no experience / salary / visa filter): stop fetching boards once maxResults matches were collected from at least 12 boards. Cuts a default run from minutes to seconds; the emitted rows are the newest among the boards scanned so far. Turn off (or list boards explicitly) for an exhaustive newest-first scan of every selected board. Ignored in watch mode."
+    }
+  }
+}

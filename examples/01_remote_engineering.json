@@ -1,0 +1,10 @@
+{
+  "mode": "search",
+  "ats": ["greenhouse", "lever", "ashby"],
+  "maxBoards": 100,
+  "keywords": ["software engineer", "backend engineer", "frontend engineer", "full stack"],
+  "excludeKeywords": ["intern", "unpaid"],
+  "remoteOnly": true,
+  "postedWithinDays": 14,
+  "maxResults": 50
+}

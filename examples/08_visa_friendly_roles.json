@@ -1,0 +1,11 @@
+{
+  "mode": "search",
+  "ats": ["ashby", "greenhouse"],
+  "maxBoards": 80,
+  "keywords": ["engineer", "developer", "data scientist"],
+  "roleCategories": ["engineering", "data_ml"],
+  "visaFriendlyOnly": true,
+  "salaryOnly": true,
+  "postedWithinDays": 30,
+  "maxResults": 50
+}

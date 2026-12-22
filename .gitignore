@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.local_storage/
+.local_storage_*/
+.boards_verify_cache.json
+.venv/

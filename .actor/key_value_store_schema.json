@@ -1,0 +1,14 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "ATS Jobs Feed",
+  "collections": {
+    "watch": {
+      "title": "Watch snapshot (snapshotKey)",
+      "description": "Last-seen snapshot used by watch mode: per-job fingerprint, watchable fields, identity, firstSeenAt / lastSeenAt, filterSignature."
+    },
+    "summary": {
+      "title": "Run summary",
+      "description": "RUN_SUMMARY — counts, boards fetched/failed, plan limits, charge events, notification result, errors/warnings."
+    }
+  }
+}

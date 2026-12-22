@@ -1,0 +1,1566 @@
+{
+  "generatedAt": "2026-12-22T18:38:13Z",
+  "actor": "ats-jobs-feed",
+  "actorVersion": "1.1.0",
+  "boardsDb": {
+    "count": 3107,
+    "totalJobs": 237911,
+    "byAts": {
+      "greenhouse": 1617,
+      "lever": 300,
+      "ashby": 1190
+    }
+  },
+  "scenarios": [
+    {
+      "id": "01_keyword_search",
+      "title": "Remote engineering keyword search (3 ATS)",
+      "input": {
+        "mode": "search",
+        "boards": [
+          "greenhouse:stripe",
+          "greenhouse:cloudflare",
+          "ashby:snowflake",
+          "ashby:linear",
+          "lever:palantir"
+        ],
+        "keywords": [
+          "software engineer",
+          "backend",
+          "frontend",
+          "data engineer",
+          "developer"
+        ],
+        "excludeKeywords": [
+          "intern"
+        ],
+        "remoteOnly": true,
+        "postedWithinDays": 30,
+        "maxResults": 20
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:38:13Z",
+        "finishedAt": "2026-12-22T18:38:13Z",
+        "durationSeconds": 0.49,
+        "preset": {
+          "name": "custom",
+          "fields": []
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ],
+        "boards": {
+          "requested": 5,
+          "processed": 5,
+          "fetchedOk": 5,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 2,
+            "lever": 1,
+            "ashby": 2
+          },
+          "selection": {
+            "strategy": "largest",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": null,
+            "leverBoardsSelected": null
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 5
+        },
+        "counts": {
+          "jobsScanned": 2039,
+          "matched": 12,
+          "recordsEmitted": 12,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 0,
+          "filterRejections": {
+            "keywords": 1657,
+            "excludeKeywords": 50,
+            "locations": 0,
+            "remoteOnly": 281,
+            "experienceLevels": 0,
+            "maxYearsRequired": 0,
+            "salaryOnly": 0,
+            "minSalaryUsd": 0,
+            "postedWithinDays": 39,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 0
+          }
+        },
+        "chargeEvents": {
+          "job-record": 12
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 20,
+          "maxResults": 20,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [
+            "software engineer",
+            "backend",
+            "frontend",
+            "data engineer",
+            "developer"
+          ],
+          "excludeKeywords": [
+            "intern"
+          ],
+          "locations": [],
+          "remoteOnly": true,
+          "experienceLevels": [],
+          "maxYearsRequired": null,
+          "salaryOnly": false,
+          "minSalaryUsd": null,
+          "postedWithinDays": 30,
+          "visaFriendlyOnly": false,
+          "roleCategories": [],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "allChangeTypeSEARCH": true,
+        "allHaveUrlAndTitle": true,
+        "allRemote": true,
+        "allMatchKeyword": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "ashby:snowflake:6dbb2fb3-fa97-4ee6-8741-0aad9a0be386",
+        "ashby:snowflake:a7e02b19-d103-4ebe-9346-4f7be0b89949",
+        "greenhouse:stripe:8445145",
+        "ashby:snowflake:96d20061-a887-44a4-87e7-1a033e68f2ff",
+        "ashby:snowflake:adcfbd9c-cd74-42a8-93ba-f0109d8b08f9"
+      ]
+    },
+    {
+      "id": "02_entry_level_0_1yr",
+      "title": "Entry-level / 0-1 year filter (#1 competitor complaint)",
+      "input": {
+        "mode": "search",
+        "boards": [
+          "ashby:linear",
+          "ashby:replit",
+          "ashby:gamma",
+          "ashby:miro",
+          "ashby:posthog",
+          "ashby:supabase",
+          "ashby:perplexity",
+          "greenhouse:airtable",
+          "greenhouse:planetscale",
+          "greenhouse:calendly",
+          "greenhouse:vercel",
+          "greenhouse:duolingo",
+          "greenhouse:asana",
+          "greenhouse:figma"
+        ],
+        "experienceLevels": [
+          "entry",
+          "intern"
+        ],
+        "maxYearsRequired": 1,
+        "includeDescription": true,
+        "maxResults": 30
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:38:13Z",
+        "finishedAt": "2026-12-22T18:38:15Z",
+        "durationSeconds": 2.36,
+        "preset": {
+          "name": "custom",
+          "fields": []
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ],
+        "boards": {
+          "requested": 14,
+          "processed": 14,
+          "fetchedOk": 14,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 7,
+            "lever": 0,
+            "ashby": 7
+          },
+          "selection": {
+            "strategy": "largest",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": null,
+            "leverBoardsSelected": null
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 14
+        },
+        "counts": {
+          "jobsScanned": 757,
+          "matched": 28,
+          "recordsEmitted": 28,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 0,
+          "filterRejections": {
+            "keywords": 0,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 0,
+            "experienceLevels": 728,
+            "maxYearsRequired": 1,
+            "salaryOnly": 0,
+            "minSalaryUsd": 0,
+            "postedWithinDays": 0,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 0
+          }
+        },
+        "chargeEvents": {
+          "job-record": 28
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 30,
+          "maxResults": 30,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": false,
+          "experienceLevels": [
+            "entry",
+            "intern"
+          ],
+          "maxYearsRequired": 1,
+          "salaryOnly": false,
+          "minSalaryUsd": null,
+          "postedWithinDays": null,
+          "visaFriendlyOnly": false,
+          "roleCategories": [],
+          "includeDescription": true
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "allChangeTypeSEARCH": true,
+        "allHaveUrlAndTitle": true,
+        "allEntryOrIntern": true,
+        "allWithinMaxYears": true,
+        "descriptionsIncluded": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "greenhouse:vercel:6298893004",
+        "ashby:supabase:92ed13d7-60f9-47e4-b952-bceae9f74230",
+        "ashby:perplexity:db7270c8-3eeb-45aa-b759-b65b9638c4a0",
+        "greenhouse:asana:8443370",
+        "greenhouse:asana:8443383"
+      ]
+    },
+    {
+      "id": "03_salary_disclosed_only",
+      "title": "Salary-disclosed only + minimum annual USD",
+      "input": {
+        "mode": "search",
+        "ats": [
+          "ashby"
+        ],
+        "boards": [
+          "ashby:snowflake",
+          "ashby:ramp",
+          "ashby:notion",
+          "ashby:perplexity",
+          "ashby:sierra"
+        ],
+        "keywords": [
+          "engineer"
+        ],
+        "salaryOnly": true,
+        "minSalaryUsd": 120000,
+        "remoteOnly": false,
+        "maxResults": 20
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:38:15Z",
+        "finishedAt": "2026-12-22T18:38:17Z",
+        "durationSeconds": 1.3,
+        "preset": {
+          "name": "custom",
+          "fields": []
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "ashby"
+        ],
+        "boards": {
+          "requested": 5,
+          "processed": 5,
+          "fetchedOk": 5,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 0,
+            "lever": 0,
+            "ashby": 5
+          },
+          "selection": {
+            "strategy": "largest",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": null,
+            "leverBoardsSelected": null
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 5
+        },
+        "counts": {
+          "jobsScanned": 1100,
+          "matched": 320,
+          "recordsEmitted": 20,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 300,
+          "filterRejections": {
+            "keywords": 656,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 0,
+            "experienceLevels": 0,
+            "maxYearsRequired": 0,
+            "salaryOnly": 117,
+            "minSalaryUsd": 7,
+            "postedWithinDays": 0,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 0
+          }
+        },
+        "chargeEvents": {
+          "job-record": 20
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 20,
+          "maxResults": 20,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [
+            "engineer"
+          ],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": false,
+          "experienceLevels": [],
+          "maxYearsRequired": null,
+          "salaryOnly": true,
+          "minSalaryUsd": 120000,
+          "postedWithinDays": null,
+          "visaFriendlyOnly": false,
+          "roleCategories": [],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "allChangeTypeSEARCH": true,
+        "allHaveUrlAndTitle": true,
+        "allMatchKeyword": true,
+        "allSalaryPresent": true,
+        "allMeetMinSalaryUsd": true,
+        "allStructuredSalarySource": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "ashby:snowflake:a8d42eba-34cf-4188-a5fb-0d73ea1df2cf",
+        "ashby:snowflake:ee20dfe7-8ef1-4a5b-81fc-61c1d0cc8cce",
+        "ashby:snowflake:e2739aab-b0a2-4583-92c1-13bbd4fd9672",
+        "ashby:perplexity:0449ca60-747a-4791-8c9b-75cd372c5938",
+        "ashby:snowflake:ab750f26-0ea6-4cd3-890a-2a653525dcb3"
+      ]
+    },
+    {
+      "id": "04_new_and_closed_watch",
+      "title": "Watch mode 2 rounds — snapshot → simulated update/close/new",
+      "input": {
+        "mode": "watch",
+        "firstRunMode": "emitAll",
+        "boards": [
+          "ashby:linear",
+          "lever:hive",
+          "greenhouse:vercel"
+        ],
+        "includeDescription": false,
+        "maxResults": 500,
+        "snapshotKey": "live-e2e-watch-state"
+      },
+      "round1": {
+        "summary": {
+          "actor": "ats-jobs-feed",
+          "actorVersion": "1.1.0",
+          "startedAt": "2026-12-22T18:38:17Z",
+          "finishedAt": "2026-12-22T18:38:18Z",
+          "durationSeconds": 1.44,
+          "preset": {
+            "name": "custom",
+            "fields": []
+          },
+          "mode": "watch",
+          "firstRunMode": "emitAll",
+          "ats": [
+            "greenhouse",
+            "lever",
+            "ashby"
+          ],
+          "boards": {
+            "requested": 3,
+            "processed": 3,
+            "fetchedOk": 3,
+            "failed": 0,
+            "failedBoards": [],
+            "skippedByEarlyStop": 0,
+            "byAts": {
+              "greenhouse": 1,
+              "lever": 1,
+              "ashby": 1
+            },
+            "selection": {
+              "strategy": "largest",
+              "industries": [],
+              "minJobCount": 0,
+              "maxLeverBoards": 25,
+              "boardSeed": 42,
+              "candidatesAfterBoardFilters": null,
+              "leverBoardsSelected": null
+            }
+          },
+          "earlyStop": {
+            "enabled": false,
+            "triggered": false,
+            "minBoards": 3
+          },
+          "counts": {
+            "jobsScanned": 190,
+            "matched": 190,
+            "recordsEmitted": 190,
+            "new": 190,
+            "updated": 0,
+            "unchanged": 0,
+            "closed": 0,
+            "rowsSkippedByCap": 0,
+            "suppressedByBaseline": 0,
+            "filterRejections": {
+              "keywords": 0,
+              "excludeKeywords": 0,
+              "locations": 0,
+              "remoteOnly": 0,
+              "experienceLevels": 0,
+              "maxYearsRequired": 0,
+              "salaryOnly": 0,
+              "minSalaryUsd": 0,
+              "postedWithinDays": 0,
+              "visaFriendlyOnly": 0,
+              "roleCategories": 0
+            }
+          },
+          "chargeEvents": {
+            "job-record": 190
+          },
+          "planLimits": {
+            "tier": "local",
+            "requestedMaxResults": 500,
+            "maxResults": 500,
+            "freeTierCapApplied": false,
+            "freeTierMaxResults": 20,
+            "reason": null
+          },
+          "filters": {
+            "keywords": [],
+            "excludeKeywords": [],
+            "locations": [],
+            "remoteOnly": false,
+            "experienceLevels": [],
+            "maxYearsRequired": null,
+            "salaryOnly": false,
+            "minSalaryUsd": null,
+            "postedWithinDays": null,
+            "visaFriendlyOnly": false,
+            "roleCategories": [],
+            "includeDescription": false
+          },
+          "state": {
+            "snapshotKey": "live-e2e-watch-state",
+            "saved": true,
+            "previousRecords": 0,
+            "newRecords": 190,
+            "firstRun": true,
+            "firstRunMode": "emitAll",
+            "baselineMode": false,
+            "suppressedByBaseline": 0,
+            "filterChanged": false
+          },
+          "notification": null,
+          "errors": [],
+          "warnings": [],
+          "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+        },
+        "rows": 190,
+        "types": [
+          "NEW"
+        ]
+      },
+      "round2": {
+        "summary": {
+          "actor": "ats-jobs-feed",
+          "actorVersion": "1.1.0",
+          "startedAt": "2026-12-22T18:38:18Z",
+          "finishedAt": "2026-12-22T18:38:19Z",
+          "durationSeconds": 1.04,
+          "preset": {
+            "name": "custom",
+            "fields": []
+          },
+          "mode": "watch",
+          "firstRunMode": "emitAll",
+          "ats": [
+            "greenhouse",
+            "lever",
+            "ashby"
+          ],
+          "boards": {
+            "requested": 3,
+            "processed": 3,
+            "fetchedOk": 2,
+            "failed": 1,
+            "failedBoards": [
+              {
+                "ats": "ashby",
+                "token": "Linear",
+                "error": "HTTP 404",
+                "statusCode": 404
+              }
+            ],
+            "skippedByEarlyStop": 0,
+            "byAts": {
+              "greenhouse": 1,
+              "lever": 1,
+              "ashby": 1
+            },
+            "selection": {
+              "strategy": "largest",
+              "industries": [],
+              "minJobCount": 0,
+              "maxLeverBoards": 25,
+              "boardSeed": 42,
+              "candidatesAfterBoardFilters": null,
+              "leverBoardsSelected": null
+            }
+          },
+          "earlyStop": {
+            "enabled": false,
+            "triggered": false,
+            "minBoards": 3
+          },
+          "counts": {
+            "jobsScanned": 156,
+            "matched": 156,
+            "recordsEmitted": 5,
+            "new": 1,
+            "updated": 2,
+            "unchanged": 153,
+            "closed": 2,
+            "rowsSkippedByCap": 0,
+            "suppressedByBaseline": 0,
+            "filterRejections": {
+              "keywords": 0,
+              "excludeKeywords": 0,
+              "locations": 0,
+              "remoteOnly": 0,
+              "experienceLevels": 0,
+              "maxYearsRequired": 0,
+              "salaryOnly": 0,
+              "minSalaryUsd": 0,
+              "postedWithinDays": 0,
+              "visaFriendlyOnly": 0,
+              "roleCategories": 0
+            }
+          },
+          "chargeEvents": {
+            "job-record": 1,
+            "job-changed": 2,
+            "job-closed": 2
+          },
+          "planLimits": {
+            "tier": "local",
+            "requestedMaxResults": 500,
+            "maxResults": 500,
+            "freeTierCapApplied": false,
+            "freeTierMaxResults": 20,
+            "reason": null
+          },
+          "filters": {
+            "keywords": [],
+            "excludeKeywords": [],
+            "locations": [],
+            "remoteOnly": false,
+            "experienceLevels": [],
+            "maxYearsRequired": null,
+            "salaryOnly": false,
+            "minSalaryUsd": null,
+            "postedWithinDays": null,
+            "visaFriendlyOnly": false,
+            "roleCategories": [],
+            "includeDescription": false
+          },
+          "state": {
+            "snapshotKey": "live-e2e-watch-state",
+            "saved": true,
+            "previousRecords": 190,
+            "newRecords": 189,
+            "firstRun": false,
+            "firstRunMode": "emitAll",
+            "baselineMode": false,
+            "suppressedByBaseline": 0,
+            "filterChanged": false
+          },
+          "notification": null,
+          "errors": [],
+          "warnings": [],
+          "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+        },
+        "rows": 5,
+        "types": [
+          "CLOSED",
+          "NEW",
+          "UPDATED"
+        ]
+      },
+      "simulated": {
+        "updated": [
+          "greenhouse:vercel:6231864004",
+          "lever:hive:17126343-3589-465a-aab5-f36593e7e27f"
+        ],
+        "closed": [
+          "greenhouse:vercel:5999792004",
+          "lever:hive:ac502675-09a8-4169-8061-8d49fd4e2c4f"
+        ],
+        "new": [
+          "greenhouse:vercel:999999001"
+        ]
+      },
+      "checks": {
+        "round1_savedSnapshot": true,
+        "round1_allNEW": true,
+        "round2_emittedRows": true,
+        "round2_hasUPDATED": true,
+        "round2_hasCLOSED": true,
+        "round2_hasNEW": true,
+        "UPDATED_hasChangedFields": true,
+        "CLOSED_hasClosedAt": true,
+        "round2_unchangedNotEmitted": true,
+        "round2CountsMatch": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "greenhouse:vercel:999999001:NEW",
+        "greenhouse:vercel:6231864004:UPDATED",
+        "lever:hive:17126343-3589-465a-aab5-f36593e7e27f:UPDATED",
+        "greenhouse:vercel:5999792004:CLOSED",
+        "lever:hive:ac502675-09a8-4169-8061-8d49fd4e2c4f:CLOSED"
+      ]
+    },
+    {
+      "id": "05_preset_entry_level_remote",
+      "title": "Preset entry_level_remote — remote entry-level / intern jobs (0-1 yrs)",
+      "input": {
+        "preset": "entry_level_remote"
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:38:19Z",
+        "finishedAt": "2026-12-22T18:38:55Z",
+        "durationSeconds": 35.69,
+        "preset": {
+          "name": "entry_level_remote",
+          "fields": [
+            "boardSort",
+            "experienceLevels",
+            "maxBoards",
+            "maxResults",
+            "maxYearsRequired",
+            "postedWithinDays",
+            "remoteOnly"
+          ]
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ],
+        "boards": {
+          "requested": 40,
+          "processed": 40,
+          "fetchedOk": 40,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 24,
+            "lever": 6,
+            "ashby": 10
+          },
+          "selection": {
+            "strategy": "balanced",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": 3107,
+            "leverBoardsSelected": 6
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 25
+        },
+        "counts": {
+          "jobsScanned": 65189,
+          "matched": 34,
+          "recordsEmitted": 34,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 0,
+          "filterRejections": {
+            "keywords": 0,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 47831,
+            "experienceLevels": 10829,
+            "maxYearsRequired": 13,
+            "salaryOnly": 0,
+            "minSalaryUsd": 0,
+            "postedWithinDays": 6482,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 0
+          }
+        },
+        "chargeEvents": {
+          "job-record": 34
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 50,
+          "maxResults": 50,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": true,
+          "experienceLevels": [
+            "entry",
+            "intern"
+          ],
+          "maxYearsRequired": 1,
+          "salaryOnly": false,
+          "minSalaryUsd": null,
+          "postedWithinDays": 30,
+          "visaFriendlyOnly": false,
+          "roleCategories": [],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "presetApplied": true,
+        "allRemote": true,
+        "allEntryOrIntern": true,
+        "allWithinMaxYears": true,
+        "allPostedWithin30Days": true,
+        "allHaveBoardUrl": true,
+        "allHaveRoleCategory": true,
+        "allHaveVisaStatus": true,
+        "allHaveSkillsList": true,
+        "allHavePostedAgeDays": true,
+        "allHaveIsFreshBool": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "lever:jobgether:ae8bbc62-7cae-48d9-9be5-e723b3494450",
+        "lever:jobgether:12237b4a-45e5-43bc-995c-b983f5032c9f",
+        "lever:jobgether:100a3d38-0bff-40e4-b65a-d6ad34fb7e71",
+        "lever:jobgether:e6288bb5-258d-476f-9690-3a4bb5e96bd3",
+        "lever:jobgether:6164878b-ce01-4637-a9d4-eeb17d87e242"
+      ]
+    },
+    {
+      "id": "06_preset_ai_startup_jobs",
+      "title": "Preset ai_startup_jobs — engineering & data/ML roles on AI/ML boards",
+      "input": {
+        "preset": "ai_startup_jobs"
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:38:55Z",
+        "finishedAt": "2026-12-22T18:39:03Z",
+        "durationSeconds": 8.34,
+        "preset": {
+          "name": "ai_startup_jobs",
+          "fields": [
+            "earlyStop",
+            "industries",
+            "maxBoards",
+            "maxResults",
+            "postedWithinDays",
+            "roleCategories"
+          ]
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ],
+        "boards": {
+          "requested": 60,
+          "processed": 60,
+          "fetchedOk": 60,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 16,
+            "lever": 3,
+            "ashby": 41
+          },
+          "selection": {
+            "strategy": "largest",
+            "industries": [
+              "AI / Machine Learning"
+            ],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": 60,
+            "leverBoardsSelected": 3
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 30
+        },
+        "counts": {
+          "jobsScanned": 3770,
+          "matched": 272,
+          "recordsEmitted": 50,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 222,
+          "filterRejections": {
+            "keywords": 0,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 0,
+            "experienceLevels": 0,
+            "maxYearsRequired": 0,
+            "salaryOnly": 0,
+            "minSalaryUsd": 0,
+            "postedWithinDays": 2805,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 693
+          }
+        },
+        "chargeEvents": {
+          "job-record": 50
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 50,
+          "maxResults": 50,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": false,
+          "experienceLevels": [],
+          "maxYearsRequired": null,
+          "salaryOnly": false,
+          "minSalaryUsd": null,
+          "postedWithinDays": 30,
+          "visaFriendlyOnly": false,
+          "roleCategories": [
+            "engineering",
+            "data_ml"
+          ],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "presetApplied": true,
+        "allFromAiBoards": true,
+        "allRoleCategoriesAllowed": true,
+        "allPostedWithin30Days": true,
+        "allHaveBoardUrl": true,
+        "allHaveRoleCategory": true,
+        "allHaveVisaStatus": true,
+        "allHaveSkillsList": true,
+        "allHavePostedAgeDays": true,
+        "allHaveIsFreshBool": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "ashby:happyrobot.ai:31908eff-0981-49e8-9908-389ad4e7e112",
+        "greenhouse:nebius:5085810101",
+        "ashby:harmattan-ai:83791ae6-a8ea-4da3-a979-49c9c57d54fb",
+        "ashby:harmattan-ai:cc9d3bd7-0eca-473d-b2b0-5a62b1641d1f",
+        "ashby:happyrobot.ai:1381c729-5d21-4345-94b8-08ba4a37063a"
+      ]
+    },
+    {
+      "id": "07_preset_salary_disclosed_100k",
+      "title": "Preset salary_disclosed_100k — salary-disclosed jobs paying $100k+/year",
+      "input": {
+        "preset": "salary_disclosed_100k"
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:39:03Z",
+        "finishedAt": "2026-12-22T18:39:53Z",
+        "durationSeconds": 49.21,
+        "preset": {
+          "name": "salary_disclosed_100k",
+          "fields": [
+            "maxBoards",
+            "maxResults",
+            "minSalaryUsd",
+            "postedWithinDays",
+            "salaryOnly"
+          ]
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ],
+        "boards": {
+          "requested": 80,
+          "processed": 80,
+          "fetchedOk": 80,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 61,
+            "lever": 10,
+            "ashby": 9
+          },
+          "selection": {
+            "strategy": "largest",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": 3107,
+            "leverBoardsSelected": 10
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 40
+        },
+        "counts": {
+          "jobsScanned": 84500,
+          "matched": 4640,
+          "recordsEmitted": 50,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 4590,
+          "filterRejections": {
+            "keywords": 0,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 0,
+            "experienceLevels": 0,
+            "maxYearsRequired": 0,
+            "salaryOnly": 27480,
+            "minSalaryUsd": 8031,
+            "postedWithinDays": 44349,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 0
+          }
+        },
+        "chargeEvents": {
+          "job-record": 50
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 50,
+          "maxResults": 50,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": false,
+          "experienceLevels": [],
+          "maxYearsRequired": null,
+          "salaryOnly": true,
+          "minSalaryUsd": 100000,
+          "postedWithinDays": 45,
+          "visaFriendlyOnly": false,
+          "roleCategories": [],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "presetApplied": true,
+        "allSalaryPresent": true,
+        "allMeetMinSalaryUsd100k": true,
+        "allPostedWithin45Days": true,
+        "allHaveBoardUrl": true,
+        "allHaveRoleCategory": true,
+        "allHaveVisaStatus": true,
+        "allHaveSkillsList": true,
+        "allHavePostedAgeDays": true,
+        "allHaveIsFreshBool": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "greenhouse:datadog:8499679",
+        "greenhouse:doordashusa:8507237",
+        "greenhouse:rocketlab:8240921003",
+        "greenhouse:rocketlab:8240254003",
+        "greenhouse:andurilindustries:5334800007"
+      ]
+    },
+    {
+      "id": "08_preset_hiring_signals_new_7d",
+      "title": "Preset hiring_signals_new_7d — fresh hiring signals (posted in last 7 days)",
+      "input": {
+        "preset": "hiring_signals_new_7d"
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:39:53Z",
+        "finishedAt": "2026-12-22T18:40:04Z",
+        "durationSeconds": 11.1,
+        "preset": {
+          "name": "hiring_signals_new_7d",
+          "fields": [
+            "boardSort",
+            "maxBoards",
+            "maxResults",
+            "mode",
+            "postedWithinDays"
+          ]
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ],
+        "boards": {
+          "requested": 100,
+          "processed": 50,
+          "fetchedOk": 50,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 50,
+          "byAts": {
+            "greenhouse": 60,
+            "lever": 15,
+            "ashby": 25
+          },
+          "selection": {
+            "strategy": "balanced",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": 3107,
+            "leverBoardsSelected": 15
+          }
+        },
+        "earlyStop": {
+          "enabled": true,
+          "triggered": true,
+          "minBoards": 50
+        },
+        "counts": {
+          "jobsScanned": 51676,
+          "matched": 4573,
+          "recordsEmitted": 100,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 4473,
+          "filterRejections": {
+            "keywords": 0,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 0,
+            "experienceLevels": 0,
+            "maxYearsRequired": 0,
+            "salaryOnly": 0,
+            "minSalaryUsd": 0,
+            "postedWithinDays": 47103,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 0
+          }
+        },
+        "chargeEvents": {
+          "job-record": 100
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 100,
+          "maxResults": 100,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": false,
+          "experienceLevels": [],
+          "maxYearsRequired": null,
+          "salaryOnly": false,
+          "minSalaryUsd": null,
+          "postedWithinDays": 7,
+          "visaFriendlyOnly": false,
+          "roleCategories": [],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "presetApplied": true,
+        "allFresh7d": true,
+        "sortedNewestFirst": true,
+        "allHaveBoardUrl": true,
+        "allHaveRoleCategory": true,
+        "allHaveVisaStatus": true,
+        "allHaveSkillsList": true,
+        "allHavePostedAgeDays": true,
+        "allHaveIsFreshBool": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "ashby:halter:f2d7047e-a977-415c-b2d6-02a599afeb3c",
+        "greenhouse:carvana:8509662",
+        "greenhouse:equipmentsharecom:8507426",
+        "greenhouse:stripe:8498676",
+        "greenhouse:spacex:8997366002"
+      ]
+    },
+    {
+      "id": "09_role_skills_visa_fields",
+      "title": "New fields live: roleCategories filter, skills tags, visaSponsorship + visaFriendlyOnly filter",
+      "input": {
+        "mode": "search",
+        "ats": [
+          "ashby"
+        ],
+        "boards": [
+          "ashby:linear",
+          "ashby:supabase",
+          "ashby:posthog",
+          "ashby:gamma",
+          "ashby:ramp",
+          "ashby:harvey"
+        ],
+        "keywords": [
+          "engineer"
+        ],
+        "roleCategories": [
+          "engineering"
+        ],
+        "maxResults": 40
+      },
+      "summary": {
+        "actor": "ats-jobs-feed",
+        "actorVersion": "1.1.0",
+        "startedAt": "2026-12-22T18:40:04Z",
+        "finishedAt": "2026-12-22T18:40:05Z",
+        "durationSeconds": 1.65,
+        "preset": {
+          "name": "custom",
+          "fields": []
+        },
+        "mode": "search",
+        "firstRunMode": "emitAll",
+        "ats": [
+          "ashby"
+        ],
+        "boards": {
+          "requested": 6,
+          "processed": 6,
+          "fetchedOk": 6,
+          "failed": 0,
+          "failedBoards": [],
+          "skippedByEarlyStop": 0,
+          "byAts": {
+            "greenhouse": 0,
+            "lever": 0,
+            "ashby": 6
+          },
+          "selection": {
+            "strategy": "largest",
+            "industries": [],
+            "minJobCount": 0,
+            "maxLeverBoards": 25,
+            "boardSeed": 42,
+            "candidatesAfterBoardFilters": null,
+            "leverBoardsSelected": null
+          }
+        },
+        "earlyStop": {
+          "enabled": false,
+          "triggered": false,
+          "minBoards": 6
+        },
+        "counts": {
+          "jobsScanned": 636,
+          "matched": 140,
+          "recordsEmitted": 40,
+          "new": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "closed": 0,
+          "rowsSkippedByCap": 100,
+          "filterRejections": {
+            "keywords": 386,
+            "excludeKeywords": 0,
+            "locations": 0,
+            "remoteOnly": 0,
+            "experienceLevels": 0,
+            "maxYearsRequired": 0,
+            "salaryOnly": 0,
+            "minSalaryUsd": 0,
+            "postedWithinDays": 0,
+            "visaFriendlyOnly": 0,
+            "roleCategories": 110
+          }
+        },
+        "chargeEvents": {
+          "job-record": 40
+        },
+        "planLimits": {
+          "tier": "local",
+          "requestedMaxResults": 40,
+          "maxResults": 40,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 20,
+          "reason": null
+        },
+        "filters": {
+          "keywords": [
+            "engineer"
+          ],
+          "excludeKeywords": [],
+          "locations": [],
+          "remoteOnly": false,
+          "experienceLevels": [],
+          "maxYearsRequired": null,
+          "salaryOnly": false,
+          "minSalaryUsd": null,
+          "postedWithinDays": null,
+          "visaFriendlyOnly": false,
+          "roleCategories": [
+            "engineering"
+          ],
+          "includeDescription": false
+        },
+        "state": null,
+        "notification": null,
+        "errors": [],
+        "warnings": [],
+        "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+      },
+      "visaFriendlyRun": {
+        "input": {
+          "mode": "search",
+          "ats": [
+            "ashby"
+          ],
+          "boards": [
+            "ashby:linear",
+            "ashby:supabase",
+            "ashby:posthog",
+            "ashby:gamma",
+            "ashby:ramp",
+            "ashby:harvey"
+          ],
+          "keywords": [
+            "engineer"
+          ],
+          "visaFriendlyOnly": true,
+          "maxResults": 40
+        },
+        "summary": {
+          "actor": "ats-jobs-feed",
+          "actorVersion": "1.1.0",
+          "startedAt": "2026-12-22T18:40:05Z",
+          "finishedAt": "2026-12-22T18:40:09Z",
+          "durationSeconds": 3.22,
+          "preset": {
+            "name": "custom",
+            "fields": []
+          },
+          "mode": "search",
+          "firstRunMode": "emitAll",
+          "ats": [
+            "ashby"
+          ],
+          "boards": {
+            "requested": 6,
+            "processed": 6,
+            "fetchedOk": 6,
+            "failed": 0,
+            "failedBoards": [],
+            "skippedByEarlyStop": 0,
+            "byAts": {
+              "greenhouse": 0,
+              "lever": 0,
+              "ashby": 6
+            },
+            "selection": {
+              "strategy": "largest",
+              "industries": [],
+              "minJobCount": 0,
+              "maxLeverBoards": 25,
+              "boardSeed": 42,
+              "candidatesAfterBoardFilters": null,
+              "leverBoardsSelected": null
+            }
+          },
+          "earlyStop": {
+            "enabled": false,
+            "triggered": false,
+            "minBoards": 6
+          },
+          "counts": {
+            "jobsScanned": 636,
+            "matched": 0,
+            "recordsEmitted": 0,
+            "new": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "closed": 0,
+            "rowsSkippedByCap": 0,
+            "filterRejections": {
+              "keywords": 386,
+              "excludeKeywords": 0,
+              "locations": 0,
+              "remoteOnly": 0,
+              "experienceLevels": 0,
+              "maxYearsRequired": 0,
+              "salaryOnly": 0,
+              "minSalaryUsd": 0,
+              "postedWithinDays": 0,
+              "visaFriendlyOnly": 250,
+              "roleCategories": 0
+            }
+          },
+          "chargeEvents": {},
+          "planLimits": {
+            "tier": "local",
+            "requestedMaxResults": 40,
+            "maxResults": 40,
+            "freeTierCapApplied": false,
+            "freeTierMaxResults": 20,
+            "reason": null
+          },
+          "filters": {
+            "keywords": [
+              "engineer"
+            ],
+            "excludeKeywords": [],
+            "locations": [],
+            "remoteOnly": false,
+            "experienceLevels": [],
+            "maxYearsRequired": null,
+            "salaryOnly": false,
+            "minSalaryUsd": null,
+            "postedWithinDays": null,
+            "visaFriendlyOnly": true,
+            "roleCategories": [],
+            "includeDescription": false
+          },
+          "state": null,
+          "notification": null,
+          "errors": [],
+          "warnings": [],
+          "disclaimer": "Job postings come from the companies' own public applicant-tracking feeds (Greenhouse, Lever and Ashby official keyless JSON APIs). Data is provided for information and research; verify details on the original posting URL. Experience level and salary figures are best-effort extractions and may be incomplete."
+        },
+        "rows": 0
+      },
+      "checks": {
+        "emittedRows>0": true,
+        "allRoleEngineering": true,
+        "anySkillsTagged": true,
+        "visaStatusValid": true,
+        "visaFriendlyOnly_allSponsored": true,
+        "visaFriendlyOnly_filterRecorded": true
+      },
+      "passed": true,
+      "sampleRecordIds": [
+        "ashby:posthog:8dc3f33a-b930-4c54-b4c4-3e6bd2ff28d3",
+        "ashby:harvey:92c7241b-1e79-404d-a79d-e19756630f77",
+        "ashby:supabase:620bcab3-787c-4ffe-bd37-5d45e209925e",
+        "ashby:ramp:fd7189e2-dd3d-49af-a98a-7869a91f0bb1",
+        "ashby:ramp:8fda0ec7-e19f-4407-94b8-e1d2cfabdff1"
+      ]
+    }
+  ],
+  "allPassed": true,
+  "durationSeconds": 116.1,
+  "enrichmentCoverage": {
+    "rows": 529,
+    "visaSponsorship": {
+      "unknown": 500,
+      "us_citizen_only": 4,
+      "no_sponsorship": 19,
+      "sponsored": 6
+    },
+    "roleCategory": {
+      "data_ml": 29,
+      "engineering": 206,
+      "marketing": 28,
+      "sales_gtm": 79,
+      "operations": 31,
+      "design": 10,
+      "other": 73,
+      "support": 18,
+      "hr_recruiting": 13,
+      "product": 18,
+      "finance_legal": 24
+    },
+    "rowsWithSkills": 238,
+    "avgSkillsPerRow": 1.43,
+    "rowsWithBoardUrl": 529,
+    "rowsFresh7d": 265
+  }
+}

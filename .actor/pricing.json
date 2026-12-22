@@ -1,0 +1,25 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "job-record": {
+        "eventTitle": "Job record",
+        "eventDescription": "One emitted dataset row in search mode (changeType SEARCH) or a NEW job row in watch mode (incl. first-run emitAll rows). Charged once per emitted row. $0.003 per row ($3 per 1,000) — a quarter of the $12/1K the #1 competitor charges.",
+        "eventPriceUsd": 0.003,
+        "isPrimaryEvent": true
+      },
+      "job-changed": {
+        "eventTitle": "Changed job (UPDATED)",
+        "eventDescription": "One watch-mode row whose changeType is UPDATED (a watchable field — title, location, workplace, department/team, employment type, experience level, years, salary — changed since the previous snapshot). changedFields lists what changed. $0.001 per row ($1 per 1,000).",
+        "eventPriceUsd": 0.001,
+        "isPrimaryEvent": false
+      },
+      "job-closed": {
+        "eventTitle": "Closed job (CLOSED)",
+        "eventDescription": "One watch-mode row whose changeType is CLOSED: the job was in the previous snapshot but is no longer listed on its board (the board was fetched successfully this run). closedAt records when it was noticed. $0.001 per row ($1 per 1,000).",
+        "eventPriceUsd": 0.001,
+        "isPrimaryEvent": false
+      }
+    }
+  }
+}
